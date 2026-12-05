@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#141414" stop-opacity="1" />
+      <stop offset="100%" stop-color="#050505" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="ringAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.55" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="400" rx="200" fill="url(#bgGlow)" />
+  <circle cx="200" cy="200" r="192" stroke="url(#ringAccent)" stroke-width="2" />
+  <circle cx="200" cy="200" r="174" stroke="#292929" stroke-width="1" stroke-dasharray="4 6" />
+
+  <!-- Minimalist silhouette -->
+  <circle cx="200" cy="152" r="50" fill="#1F1F1F" stroke="#404040" stroke-width="2" />
+  <path
+    d="M104 336C104 276 146 236 200 236C254 236 296 276 296 336"
+    fill="#1A1A1A"
+    stroke="#404040"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- Subtle monogram badge -->
+  <text
+    x="200"
+    y="163"
+    text-anchor="middle"
+    fill="#E5E5E5"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="2"
+  >
+    DY
+  </text>
+</svg>

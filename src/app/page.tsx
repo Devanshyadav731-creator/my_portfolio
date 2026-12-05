@@ -1,0 +1,29 @@
+import { Navbar } from "@/components/Navbar";
+import { HeroSection } from "@/components/HeroSection";
+import { AboutSection } from "@/components/AboutSection";
+import { SkillsSection } from "@/components/SkillsSection";
+import { ProjectsSection } from "@/components/ProjectsSection";
+import { EducationSection } from "@/components/EducationSection";
+import { HackathonsSection } from "@/components/HackathonsSection";
+import { ProblemSolvingSection } from "@/components/ProblemSolvingSection";
+import { ContactSection } from "@/components/ContactSection";
+import { Footer } from "@/components/Footer";
+
+export default function HomePage() {
+  return (
+    <div className="relative min-h-screen bg-canvas text-ink">
+      <Navbar />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <EducationSection />
+        <HackathonsSection />
+        <ProblemSolvingSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
