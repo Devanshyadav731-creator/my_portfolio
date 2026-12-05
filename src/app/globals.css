@@ -3,21 +3,65 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  :root {
+    --canvas: 250 250 250;
+    --surface: 245 245 245;
+    --card: 255 255 255;
+    --ink: 23 23 23;
+    --muted: 82 82 82;
+    --line: 224 224 224;
+    --on-ink: 255 255 255;
+    --glow: 15 23 42;
+    --grid-line: rgba(15, 23, 42, 0.05);
+    --selection: rgba(15, 23, 42, 0.14);
+    --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --scrollbar-thumb: #c4c4c4;
+    --scrollbar-thumb-hover: #a3a3a3;
+
+    color-scheme: light;
+  }
+
+  :root.dark {
+    --canvas: 5 5 5;
+    --surface: 13 13 13;
+    --card: 20 20 20;
+    --ink: 255 255 255;
+    --muted: 163 163 163;
+    --line: 41 41 41;
+    --on-ink: 5 5 5;
+    --glow: 255 255 255;
+    --grid-line: rgba(255, 255, 255, 0.04);
+    --selection: rgba(255, 255, 255, 0.22);
+    --card-shadow: none;
+    --scrollbar-thumb: #292929;
+    --scrollbar-thumb-hover: #525252;
+
     color-scheme: dark;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #050505;
-    color: #ffffff;
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--ink));
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background-color: var(--selection);
+    color: rgb(var(--ink));
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-property:
+      background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
   }
 }
 
@@ -25,12 +69,12 @@
 .bg-grid-pattern {
   background-image: linear-gradient(
       to right,
-      rgba(255, 255, 255, 0.04) 1px,
+      var(--grid-line) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.04) 1px,
+      var(--grid-line) 1px,
       transparent 1px
     );
   background-size: 48px 48px;
@@ -38,9 +82,20 @@
 
 /* Elevated monochrome card surface */
 .glass-card {
-  background-color: #141414;
+  background-color: rgb(var(--card));
+  box-shadow: var(--card-shadow);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.theme-icon-dark,
+.theme-icon-light {
+  display: none;
+}
+
+.dark .theme-icon-dark,
+:root:not(.dark) .theme-icon-light {
+  display: block;
 }
 
 /* Scrollbar styling */
@@ -49,16 +104,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: rgb(var(--canvas));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #292929;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #525252;
+  background: var(--scrollbar-thumb-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

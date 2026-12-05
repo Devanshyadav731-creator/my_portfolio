@@ -15,8 +15,8 @@ export function Card({
 }: CardProps) {
   const hoverAccent =
     accent === "secondary"
-      ? "hover:border-white/30 hover:-translate-y-0.5 hover:shadow-glow"
-      : "hover:border-white/40 hover:-translate-y-0.5 hover:shadow-glow-strong";
+      ? "hover:border-ink/30 hover:-translate-y-0.5 hover:shadow-glow"
+      : "hover:border-ink/40 hover:-translate-y-0.5 hover:shadow-glow-strong";
 
   const borderStyle = dashed
     ? "border-dashed border-line"

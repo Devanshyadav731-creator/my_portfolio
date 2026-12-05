@@ -7,7 +7,7 @@ interface BadgeProps {
 }
 
 const variantClasses: Record<AccentTone | "neutral", string> = {
-  primary: "border-white/25 bg-white/10 text-ink",
+  primary: "border-ink/25 bg-ink/10 text-ink",
   secondary: "border-line bg-surface text-ink",
   neutral: "border-line bg-surface text-muted",
 };

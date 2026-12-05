@@ -21,7 +21,7 @@ export function EducationSection() {
               <Card accent="primary" className="relative overflow-hidden p-7 sm:p-8">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/[0.04] blur-3xl"
+                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-ink/[0.04] blur-3xl"
                 />
 
                 <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">

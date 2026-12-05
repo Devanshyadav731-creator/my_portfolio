@@ -69,6 +69,16 @@ export interface AchievementItem {
   isPlaceholder?: boolean;
 }
 
+export interface CertificateItem {
+  id: string;
+  title: string;
+  organization: string;
+  date?: string;
+  previewUrl: string;
+  previewType: "image" | "pdf" | "verification";
+  certificateUrl: string;
+}
+
 export interface ProblemSolvingProfile {
   id: string;
   platform: "LeetCode" | "HackerRank" | "GitHub";
@@ -104,6 +114,7 @@ export const portfolioData = {
     { label: "About", href: "#about", id: "about" },
     { label: "Skills", href: "#skills", id: "skills" },
     { label: "Projects", href: "#projects", id: "projects" },
+    { label: "Certificates", href: "#certificates", id: "certificates" },
     { label: "Education", href: "#education", id: "education" },
     { label: "Hackathons", href: "#hackathons", id: "hackathons" },
     { label: "Problem-Solving", href: "#problem-solving", id: "problem-solving" },
@@ -129,24 +140,21 @@ export const portfolioData = {
   socials: [
     {
       label: "GitHub",
-      href: "https://github.com/your-username",
-      handle: "github.com/your-username",
+      href: "https://github.com/Devanshyadav731-creator",
+      handle: "github.com/Devanshyadav731-creator",
       platform: "github",
-      isPlaceholder: true,
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/your-username",
-      handle: "linkedin.com/in/your-username",
+      href: "https://www.linkedin.com/in/devansh-yadav-5a30b1381/",
+      handle: "linkedin.com/in/devansh-yadav-5a30b1381",
       platform: "linkedin",
-      isPlaceholder: true,
     },
     {
-      label: "Email",
-      href: "mailto:devansh.yadav@example.com",
-      handle: "devansh.yadav@example.com",
+      label: "Gmail",
+      href: "mailto:yadavdevansh731@gmail.com",
+      handle: "yadavdevansh731@gmail.com",
       platform: "email",
-      isPlaceholder: true,
     },
   ] satisfies SocialLink[],
 
@@ -241,9 +249,8 @@ export const portfolioData = {
       ],
       techStack: ["Python", "NLP", "TF-IDF", "Logistic Regression", "Text Classification"],
       accent: "primary",
-      githubUrl: "https://github.com/your-username/resolveiq",
+      githubUrl: "https://github.com/Devanshyadav731-creator/ResolveIQ",
       liveUrl: "",
-      isLinkPlaceholder: true,
       status: "Featured Project",
     },
     {
@@ -260,12 +267,76 @@ export const portfolioData = {
       ],
       techStack: ["Python", "Computer Vision", "Real-Time Processing", "Alert System"],
       accent: "secondary",
-      githubUrl: "https://github.com/your-username/fire-detection-alert-system",
+      githubUrl: "https://github.com/Devanshyadav731-creator/AI-Fire-Detection-System",
       liveUrl: "",
-      isLinkPlaceholder: true,
       status: "Featured Project",
     },
   ] satisfies ProjectItem[],
+
+  certificates: [
+    {
+      id: "cs101-introduction-to-programming",
+      title: "CS101: Introduction to Programming I",
+      organization: "Saylor Academy",
+      date: "24 September 2025",
+      previewUrl: "/certificates/cs101-introduction-to-programming-i.jpeg",
+      previewType: "image",
+      certificateUrl: "/certificates/cs101-introduction-to-programming-i.jpeg",
+    },
+    {
+      id: "prdv102-resume-writing",
+      title: "PRDV102: Resume Writing",
+      organization: "Saylor Academy",
+      date: "4 November 2025",
+      previewUrl: "/certificates/prdv102-resume-writing.png",
+      previewType: "image",
+      certificateUrl: "/certificates/prdv102-resume-writing.png",
+    },
+    {
+      id: "prdv228-decision-making",
+      title: "PRDV228: Decision-Making",
+      organization: "Saylor University",
+      date: "15 April 2026",
+      previewUrl: "/certificates/prdv228-decision-making.png",
+      previewType: "image",
+      certificateUrl: "/certificates/prdv228-decision-making.png",
+    },
+    {
+      id: "prdv008-presentations",
+      title: "PRDV008: Preparing and Delivering Presentations",
+      organization: "Saylor University",
+      date: "21 April 2026",
+      previewUrl: "/certificates/prdv008-preparing-presentations.png",
+      previewType: "image",
+      certificateUrl: "/certificates/prdv008-preparing-presentations.png",
+    },
+    {
+      id: "scaler-logic-building",
+      title: "Coding Essentials: Learn Logic Building for Beginners",
+      organization: "Scaler Topics",
+      date: "22 April 2026",
+      previewUrl: "/certificates/scaler-logic-building.jpeg",
+      previewType: "image",
+      certificateUrl: "/certificates/scaler-logic-building.jpeg",
+    },
+    {
+      id: "hackerrank-python-basic",
+      title: "Python (Basic)",
+      organization: "HackerRank",
+      previewUrl: "https://www.hackerrank.com/certificates/78236da67322",
+      previewType: "verification",
+      certificateUrl: "https://www.hackerrank.com/certificates/78236da67322",
+    },
+    {
+      id: "promptwars-devlinkhub",
+      title: "Certificate of Participation",
+      organization: "PromptWars × DevLinkHub",
+      date: "1 December 2026",
+      previewUrl: "/certificates/promptwars-devlinkhub.pdf",
+      previewType: "pdf",
+      certificateUrl: "/certificates/promptwars-devlinkhub.pdf",
+    },
+  ] satisfies CertificateItem[],
 
   education: [
     {
@@ -336,7 +407,6 @@ export const portfolioData = {
     title: "Let's connect and build something meaningful.",
     description:
       "Whether you have an internship opportunity, a project collaboration in AI/ML, or simply want to connect, feel free to reach out.",
-    email: "devansh.yadav@example.com",
-    isEmailPlaceholder: true,
+    email: "yadavdevansh731@gmail.com",
   },
 };

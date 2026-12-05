@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
 
@@ -38,11 +39,23 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
+      suppressHydrationWarning
     >
+      <head>
+        <Script id="theme-preference" strategy="beforeInteractive">
+          {`try {
+            if (window.localStorage.getItem("portfolio-theme") === "light") {
+              document.documentElement.classList.remove("dark");
+            }
+          } catch (error) {
+            console.warn("Unable to read the saved portfolio theme.", error);
+          }`}
+        </Script>
+      </head>
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
         <a
           href="#home"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-ink focus:outline-none"
         >
           Skip to content
         </a>

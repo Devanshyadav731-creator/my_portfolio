@@ -62,7 +62,7 @@ export function ContactSection() {
                 Direct Channels
               </h3>
               <p className="mt-1 text-sm text-muted">
-                Connect via GitHub, LinkedIn, or email.
+                Connect via GitHub, LinkedIn, or Gmail.
               </p>
 
               <div className="mt-5 space-y-3">
@@ -84,10 +84,10 @@ export function ContactSection() {
                           ? undefined
                           : "noopener noreferrer"
                       }
-                      className="group flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 transition-all hover:border-white/45 hover:bg-white/[0.04]"
+                      className="group flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 transition-all hover:-translate-y-0.5 hover:border-ink/45 hover:bg-ink/[0.04] hover:shadow-glow"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-canvas text-ink group-hover:border-white/40">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-canvas text-ink group-hover:border-ink/40">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <div>
@@ -116,7 +116,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ink bg-transparent px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-white/10"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ink bg-transparent px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-ink/10"
                   >
                     {copied ? (
                       <>
@@ -131,11 +131,6 @@ export function ContactSection() {
                     )}
                   </button>
                 </div>
-                {contact.isEmailPlaceholder ? (
-                  <p className="mt-2 font-mono text-[11px] text-muted">
-                    Placeholder links &amp; email &middot; Update in src/data/portfolio.ts
-                  </p>
-                ) : null}
               </div>
             </Card>
           </Reveal>
@@ -210,7 +205,7 @@ export function ContactSection() {
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-2.5 text-sm font-semibold text-black shadow-glow transition-all hover:bg-neutral-200"
+                    className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-2.5 text-sm font-semibold text-on-ink shadow-glow transition-all hover:bg-ink/90"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     Open in Email App

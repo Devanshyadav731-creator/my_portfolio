@@ -66,8 +66,8 @@ export function SkillsSection() {
             onClick={() => setSelectedCategory("all")}
             className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
               selectedCategory === "all"
-                ? "border-ink bg-ink text-black"
-                : "border-line bg-surface text-muted hover:border-white/40 hover:text-ink"
+                ? "border-ink bg-ink text-on-ink"
+                : "border-line bg-surface text-muted hover:border-ink/40 hover:text-ink"
             }`}
           >
             All Skills
@@ -79,8 +79,8 @@ export function SkillsSection() {
               onClick={() => setSelectedCategory(category.id)}
               className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
                 selectedCategory === category.id
-                  ? "border-ink bg-ink text-black"
-                  : "border-line bg-surface text-muted hover:border-white/40 hover:text-ink"
+                  ? "border-ink bg-ink text-on-ink"
+                  : "border-line bg-surface text-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
               {category.title}
@@ -155,7 +155,7 @@ export function SkillsSection() {
                   className="group flex h-full flex-col p-6"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors group-hover:border-white/40">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors group-hover:border-ink/40">
                       {renderToolIcon(tool.icon)}
                     </div>
                     <Badge variant="neutral">{tool.role}</Badge>

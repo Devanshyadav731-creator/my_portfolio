@@ -49,7 +49,7 @@ export function HeroSection() {
           <Reveal delayMs={80}>
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
               Hi, I&apos;m{" "}
-              <span className="bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-ink via-muted to-ink bg-clip-text text-transparent">
                 {profile.name}
               </span>
             </h1>
@@ -82,7 +82,7 @@ export function HeroSection() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-black shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-200"
+                className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-on-ink shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/90"
               >
                 Explore Projects
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -90,7 +90,7 @@ export function HeroSection() {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-ink bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-ink bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/10"
               >
                 Contact Me
               </a>
@@ -103,7 +103,7 @@ export function HeroSection() {
                     rel="noopener noreferrer"
                     aria-label="GitHub profile placeholder"
                     title="Update your GitHub URL in src/data/portfolio.ts"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-muted transition-all hover:border-white/60 hover:text-ink"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-muted transition-all hover:border-ink/60 hover:text-ink"
                   >
                     <Github className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -115,7 +115,7 @@ export function HeroSection() {
                     rel="noopener noreferrer"
                     aria-label="LinkedIn profile placeholder"
                     title="Update your LinkedIn URL in src/data/portfolio.ts"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-muted transition-all hover:border-white/60 hover:text-ink"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-muted transition-all hover:border-ink/60 hover:text-ink"
                   >
                     <Linkedin className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -132,11 +132,11 @@ export function HeroSection() {
               {/* Subtle blue/purple halo behind circular frame */}
               <div
                 aria-hidden="true"
-                className="animate-pulse-soft absolute -inset-3 rounded-full bg-gradient-to-tr from-accentBlue/25 via-white/10 to-accentPurple/25 blur-2xl"
+                className="animate-pulse-soft absolute -inset-3 rounded-full bg-gradient-to-tr from-accentBlue/25 via-ink/10 to-accentPurple/25 blur-2xl"
               />
 
               {/* Circular photo container */}
-              <div className="animate-float relative h-52 w-52 rounded-full bg-gradient-to-tr from-accentBlue/50 via-white/30 to-accentPurple/50 p-[2px] shadow-glow-strong sm:h-64 sm:w-64 lg:h-72 lg:w-72">
+              <div className="animate-float relative h-52 w-52 rounded-full bg-gradient-to-tr from-accentBlue/50 via-ink/30 to-accentPurple/50 p-[2px] shadow-glow-strong sm:h-64 sm:w-64 lg:h-72 lg:w-72">
                 <div className="h-full w-full overflow-hidden rounded-full border border-line bg-card">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

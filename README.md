@@ -17,7 +17,7 @@ src/
 ├── app/
 │   ├── globals.css          # Theme tokens, grid pattern, smooth scroll, reduced motion
 │   ├── layout.tsx           # Root layout, metadata, and Google Fonts
-│   └── page.tsx             # Composes all 7 portfolio sections
+│   └── page.tsx             # Composes all 9 portfolio sections
 ├── components/
 │   ├── ui/
 │   │   ├── Badge.tsx        # Reusable accent & neutral pill badges
@@ -25,6 +25,7 @@ src/
 │   │   ├── Reveal.tsx       # IntersectionObserver scroll-reveal animation wrapper
 │   │   └── SectionHeading.tsx
 │   ├── AboutSection.tsx
+│   ├── CertificatesSection.tsx
 │   ├── ContactSection.tsx
 │   ├── EducationSection.tsx
 │   ├── Footer.tsx
@@ -43,7 +44,12 @@ All personal information, social placeholders, skills, projects, education detai
 
 - **GitHub, LinkedIn, Email:** Update `portfolioData.socials` and `portfolioData.contact.email`.
 - **Projects:** Update repository/demo URLs in `portfolioData.projects` and set `isLinkPlaceholder: false`.
+- **Certificates:** Update `portfolioData.certificates` and add certificate preview files under `public/certificates/`.
 - **Hackathons & Achievements:** Replace the template entries in `portfolioData.hackathonsAndAchievements` and set `isPlaceholder: false`.
+
+## Theme Switching
+
+The portfolio defaults to dark mode. Use the Sun/Moon control in the navigation bar to switch themes; your selection is saved in browser local storage and restored on your next visit.
 
 ## Local Setup
 

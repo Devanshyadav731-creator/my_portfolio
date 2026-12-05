@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { CertificatesSection } from "@/components/CertificatesSection";
 import { EducationSection } from "@/components/EducationSection";
 import { HackathonsSection } from "@/components/HackathonsSection";
 import { ProblemSolvingSection } from "@/components/ProblemSolvingSection";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
+        <CertificatesSection />
         <EducationSection />
         <HackathonsSection />
         <ProblemSolvingSection />

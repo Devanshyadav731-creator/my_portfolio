@@ -26,7 +26,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:border-white/50 hover:text-ink"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:border-ink/50 hover:text-ink"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -37,7 +37,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:border-white/50 hover:text-ink"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:border-ink/50 hover:text-ink"
             >
               <Linkedin className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -46,7 +46,7 @@ export function Footer() {
             <a
               href={email.href}
               aria-label="Send email"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:border-white/50 hover:text-ink"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-card text-muted transition-colors hover:border-ink/50 hover:text-ink"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -54,7 +54,7 @@ export function Footer() {
           <a
             href="#home"
             aria-label="Back to top"
-            className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-xl border border-ink bg-transparent px-3 text-xs font-medium text-ink transition-colors hover:bg-white/10"
+            className="ml-2 inline-flex h-9 items-center gap-1.5 rounded-xl border border-ink bg-transparent px-3 text-xs font-medium text-ink transition-colors hover:bg-ink/10"
           >
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             Top

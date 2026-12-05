@@ -35,7 +35,7 @@ export function HackathonsSection() {
                 >
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-white/[0.04] blur-3xl"
+                    className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-ink/[0.04] blur-3xl"
                   />
 
                   <div className="flex flex-wrap items-start justify-between gap-4">

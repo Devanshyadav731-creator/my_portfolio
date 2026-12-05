@@ -68,11 +68,11 @@ export function ProblemSolvingSection() {
               >
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-accentBlue/40 via-white/30 to-accentPurple/40 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                  className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-accentBlue/40 via-ink/30 to-accentPurple/40 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                 />
 
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-all duration-300 group-hover:scale-105 group-hover:border-white/40">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-all duration-300 group-hover:scale-105 group-hover:border-ink/40">
                     <PlatformIcon platform={profile.platform} />
                   </div>
                   <div className="min-w-0">
@@ -94,7 +94,7 @@ export function ProblemSolvingSection() {
                     href={profile.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-black transition-all duration-200 hover:bg-neutral-200"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-on-ink transition-all duration-200 hover:bg-ink/90"
                   >
                     Visit Profile
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
