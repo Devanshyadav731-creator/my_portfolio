@@ -22,7 +22,11 @@ src/
 │   ├── ui/
 │   │   ├── Badge.tsx        # Reusable accent & neutral pill badges
 │   │   ├── Card.tsx         # Glassmorphic card with electric blue / violet hover glow
+│   │   ├── InteractiveEffects.tsx # Lightweight cursor spotlight
+│   │   ├── Magnetic.tsx     # Subtle pointer attraction for primary actions
 │   │   ├── Reveal.tsx       # IntersectionObserver scroll-reveal animation wrapper
+│   │   ├── TiltCard.tsx     # Pointer-driven project card tilt
+│   │   ├── TypingText.tsx   # Accessible hero typing animation
 │   │   └── SectionHeading.tsx
 │   ├── AboutSection.tsx
 │   ├── CertificatesSection.tsx
@@ -50,6 +54,10 @@ All personal information, social placeholders, skills, projects, education detai
 ## Theme Switching
 
 The portfolio defaults to dark mode. Use the Sun/Moon control in the navigation bar to switch themes; your selection is saved in browser local storage and restored on your next visit.
+
+## Interactive Motion
+
+The portfolio uses CSS transforms, `requestAnimationFrame`, and IntersectionObserver for its cursor spotlight, hero typing, one-time scroll reveals, project card tilt, and magnetic call-to-action buttons. Cursor-driven effects are disabled on touch devices and when reduced motion is enabled; no animation libraries are required.
 
 ## Local Setup
 

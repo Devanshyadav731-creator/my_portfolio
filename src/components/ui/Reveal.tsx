@@ -14,23 +14,28 @@ interface RevealProps {
  */
 export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const [isReady, setIsReady] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
-    const prefersReducedMotion = window.matchMedia(
+    const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches;
+    );
 
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+    if (motionPreference.matches || typeof IntersectionObserver === "undefined") {
       setIsVisible(true);
       return;
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const [entry] = entries;
+        if (!entry) return;
+
+        setIsReady(true);
         if (entry.isIntersecting) {
           setIsVisible(true);
           observer.unobserve(entry.target);
@@ -44,15 +49,36 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
 
     observer.observe(node);
 
-    return () => observer.disconnect();
+    const handleMotionPreferenceChange = () => {
+      if (motionPreference.matches) {
+        setIsVisible(true);
+        setIsReady(false);
+        observer.disconnect();
+      }
+    };
+    motionPreference.addEventListener("change", handleMotionPreferenceChange);
+
+    return () => {
+      observer.disconnect();
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionPreferenceChange
+      );
+    };
   }, []);
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+      style={
+        isReady && !isVisible ? { transitionDelay: `${delayMs}ms` } : undefined
+      }
+      className={`${
+        isReady
+          ? `transition-[opacity,transform] duration-700 ease-out ${
+              isVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+            }`
+          : ""
       } ${className}`}
     >
       {children}

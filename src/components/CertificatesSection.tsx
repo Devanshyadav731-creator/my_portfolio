@@ -4,6 +4,7 @@ import { portfolioData, type CertificateItem } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Card } from "@/components/ui/Card";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 function CertificatePreview({ certificate }: { certificate: CertificateItem }) {
   if (certificate.previewType === "image") {
@@ -90,16 +91,18 @@ export function CertificatesSection() {
                     </p>
                   ) : null}
 
-                  <a
-                    href={certificate.certificateUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-on-ink transition-colors hover:bg-ink/90"
-                  >
-                    <Award className="h-4 w-4" aria-hidden="true" />
-                    View Certificate
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  <Magnetic className="mt-auto">
+                    <a
+                      href={certificate.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-on-ink transition-colors hover:bg-ink/90"
+                    >
+                      <Award className="h-4 w-4" aria-hidden="true" />
+                      View Certificate
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </Magnetic>
                   {certificate.verificationUrl ? (
                     <a
                       href={certificate.verificationUrl}

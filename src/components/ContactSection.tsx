@@ -14,6 +14,7 @@ import { portfolioData } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Card } from "@/components/ui/Card";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function ContactSection() {
   const { contact, socials } = portfolioData;
@@ -203,13 +204,15 @@ export function ContactSection() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-2.5 text-sm font-semibold text-on-ink shadow-glow transition-all hover:bg-ink/90"
-                  >
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    Open in Email App
-                  </button>
+                  <Magnetic>
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-2.5 text-sm font-semibold text-on-ink shadow-glow transition-all hover:bg-ink/90"
+                    >
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      Open in Email App
+                    </button>
+                  </Magnetic>
 
                   {submittedNotice ? (
                     <span className="text-xs text-ink">

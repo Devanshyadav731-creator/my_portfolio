@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
+import { InteractiveEffects } from "@/components/ui/InteractiveEffects";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -53,13 +54,14 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
+        <InteractiveEffects />
         <a
           href="#home"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-ink focus:outline-none"
         >
           Skip to content
         </a>
-        {children}
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

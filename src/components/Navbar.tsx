@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X, Terminal, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("home");
@@ -109,13 +110,15 @@ export function Navbar() {
           </button>
 
           <div className="hidden lg:flex">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-on-ink transition-all duration-200 hover:bg-ink/90"
-            >
-              Get in Touch
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <Magnetic>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-on-ink transition-all duration-200 hover:bg-ink/90"
+              >
+                Get in Touch
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </Magnetic>
           </div>
 
           {/* Mobile & tablet menu toggle */}
@@ -162,14 +165,16 @@ export function Navbar() {
               );
             })}
           </ul>
-          <a
-            href="#contact"
-            onClick={() => setIsMenuOpen(false)}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-on-ink transition-colors hover:bg-ink/90"
-          >
-            Get in Touch
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <Magnetic className="mt-3 flex w-full">
+            <a
+              href="#contact"
+              onClick={() => setIsMenuOpen(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-on-ink transition-colors hover:bg-ink/90"
+            >
+              Get in Touch
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </Magnetic>
         </div>
       ) : null}
     </header>

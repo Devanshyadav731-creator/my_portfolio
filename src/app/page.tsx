@@ -1,7 +1,9 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
+import { DeveloperTerminal } from "@/components/DeveloperTerminal";
 import { SkillsSection } from "@/components/SkillsSection";
+import { LearningJourneySection } from "@/components/LearningJourneySection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { CertificatesSection } from "@/components/CertificatesSection";
 import { EducationSection } from "@/components/EducationSection";
@@ -17,7 +19,9 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <AboutSection />
+        <DeveloperTerminal />
         <SkillsSection />
+        <LearningJourneySection />
         <ProjectsSection />
         <CertificatesSection />
         <EducationSection />

@@ -8,6 +8,9 @@ import {
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/Reveal";
+import { TypingText } from "@/components/ui/TypingText";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { NeuralNetworkBackground } from "@/components/ui/NeuralNetworkBackground";
 
 export function HeroSection() {
   const { profile, socials } = portfolioData;
@@ -19,10 +22,11 @@ export function HeroSection() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-20 sm:pt-28"
     >
+      <NeuralNetworkBackground />
       {/* Subtle grid & restrained blue/purple ambient accents */}
       <div
         aria-hidden="true"
-        className="bg-grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
+        className="bg-grid-pattern pointer-events-none absolute inset-0 z-0 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
       />
       <div
         aria-hidden="true"
@@ -33,7 +37,7 @@ export function HeroSection() {
         className="pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full bg-accentPurple/[0.08] blur-[130px]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left column: primary introduction */}
         <div className="order-2 lg:order-1 lg:col-span-7">
           <Reveal>
@@ -59,6 +63,7 @@ export function HeroSection() {
             <p className="mt-4 text-xl font-medium text-ink sm:text-2xl">
               {profile.heroHeadline}
             </p>
+            <TypingText />
           </Reveal>
 
           <Reveal delayMs={200}>
@@ -80,20 +85,24 @@ export function HeroSection() {
 
           <Reveal delayMs={320}>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-on-ink shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/90"
-              >
-                Explore Projects
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <Magnetic>
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-on-ink shadow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/90"
+                >
+                  Explore Projects
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </Magnetic>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-ink bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/10"
-              >
-                Contact Me
-              </a>
+              <Magnetic>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-xl border border-ink bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink/10"
+                >
+                  Contact Me
+                </a>
+              </Magnetic>
 
               <div className="flex items-center gap-2 sm:ml-2">
                 {github ? (
