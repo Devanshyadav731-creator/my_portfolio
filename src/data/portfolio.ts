@@ -77,6 +77,7 @@ export interface CertificateItem {
   previewUrl: string;
   previewType: "image" | "pdf" | "verification";
   certificateUrl: string;
+  verificationUrl?: string;
 }
 
 export interface ProblemSolvingProfile {
@@ -318,6 +319,17 @@ export const portfolioData = {
       previewUrl: "/certificates/scaler-logic-building.jpeg",
       previewType: "image",
       certificateUrl: "/certificates/scaler-logic-building.jpeg",
+    },
+    {
+      id: "cs50-python",
+      title: "CS50's Introduction to Programming with Python",
+      organization: "Harvard University (CS50)",
+      date: "2026",
+      previewUrl: "/certificates/cs50-python-certificate.pdf",
+      previewType: "pdf",
+      certificateUrl: "/certificates/cs50-python-certificate.pdf",
+      verificationUrl:
+        "https://cs50.harvard.edu/certificates/8b429738-55ab-4d42-ad9d-01bbe9a11d43",
     },
     {
       id: "hackerrank-python-basic",

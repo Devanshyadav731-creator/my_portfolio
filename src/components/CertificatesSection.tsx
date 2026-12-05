@@ -100,6 +100,17 @@ export function CertificatesSection() {
                     View Certificate
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                  {certificate.verificationUrl ? (
+                    <a
+                      href={certificate.verificationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center justify-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-ink"
+                    >
+                      Verify Certificate
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </div>
               </Card>
             </Reveal>
