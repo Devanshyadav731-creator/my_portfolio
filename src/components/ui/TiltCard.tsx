@@ -18,11 +18,37 @@ export function TiltCard({ children }: TiltCardProps) {
   const boundsRef = useRef<DOMRect | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const frameRef = useRef(0);
+  const tapFeedbackTimeoutRef = useRef<number | null>(null);
   const [isTilting, setIsTilting] = useState(false);
+  const [isTapActive, setIsTapActive] = useState(false);
 
   useEffect(
     () => () => {
       if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
+      if (tapFeedbackTimeoutRef.current) {
+        window.clearTimeout(tapFeedbackTimeoutRef.current);
+      }
+    },
+    []
+  );
+
+  const handlePointerDown = useCallback(
+    (event: PointerEvent<HTMLDivElement>) => {
+      if (
+        event.pointerType !== "touch" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
+      if (tapFeedbackTimeoutRef.current) {
+        window.clearTimeout(tapFeedbackTimeoutRef.current);
+      }
+      setIsTapActive(true);
+      tapFeedbackTimeoutRef.current = window.setTimeout(() => {
+        tapFeedbackTimeoutRef.current = null;
+        setIsTapActive(false);
+      }, 180);
     },
     []
   );
@@ -156,6 +182,8 @@ export function TiltCard({ children }: TiltCardProps) {
     <div
       className="project-tilt h-full"
       data-tilting={isTilting ? "true" : undefined}
+      data-tap-active={isTapActive ? "true" : undefined}
+      onPointerDown={handlePointerDown}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerCancel={resetTilt}

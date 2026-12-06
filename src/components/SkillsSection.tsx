@@ -64,7 +64,7 @@ export function SkillsSection() {
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+            className={`fluid-button rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
               selectedCategory === "all"
                 ? "border-ink bg-ink text-on-ink"
                 : "border-line bg-surface text-muted hover:border-ink/40 hover:text-ink"
@@ -77,7 +77,7 @@ export function SkillsSection() {
               key={category.id}
               type="button"
               onClick={() => setSelectedCategory(category.id)}
-              className={`rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+              className={`fluid-button rounded-xl border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
                 selectedCategory === category.id
                   ? "border-ink bg-ink text-on-ink"
                   : "border-line bg-surface text-muted hover:border-ink/40 hover:text-ink"

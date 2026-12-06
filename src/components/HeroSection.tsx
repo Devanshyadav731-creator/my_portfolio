@@ -10,12 +10,14 @@ import { portfolioData } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/Reveal";
 import { TypingText } from "@/components/ui/TypingText";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { HeroAtmosphere } from "@/components/ui/HeroAtmosphere";
 import { NeuralNetworkBackground } from "@/components/ui/NeuralNetworkBackground";
 
 export function HeroSection() {
   const { profile, socials } = portfolioData;
   const github = socials.find((s) => s.platform === "github");
   const linkedin = socials.find((s) => s.platform === "linkedin");
+  const nameWords = profile.name.split(/\s+/);
 
   return (
     <section
@@ -23,6 +25,7 @@ export function HeroSection() {
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-20 sm:pt-28"
     >
       <NeuralNetworkBackground />
+      <HeroAtmosphere />
       {/* Subtle grid & restrained blue/purple ambient accents */}
       <div
         aria-hidden="true"
@@ -51,11 +54,31 @@ export function HeroSection() {
           </Reveal>
 
           <Reveal delayMs={80}>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              Hi, I&apos;m{" "}
-              <span className="bg-gradient-to-r from-ink via-muted to-ink bg-clip-text text-transparent">
-                {profile.name}
-              </span>
+            <h1
+              aria-label={`Hi, I'm ${profile.name}`}
+              className="mt-6 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl"
+            >
+              <span
+                aria-hidden="true"
+                className="heading-word"
+                style={{ transitionDelay: "0ms" }}
+              >
+                Hi, I&apos;m
+              </span>{" "}
+              {nameWords.map((word, index) => (
+                <span
+                  key={`${word}-${index}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="heading-word bg-gradient-to-r from-ink via-muted to-ink bg-clip-text text-transparent"
+                    style={{ transitionDelay: `${(index + 1) * 45}ms` }}
+                  >
+                    {word}
+                  </span>
+                  {index < nameWords.length - 1 ? " " : null}
+                </span>
+              ))}
             </h1>
           </Reveal>
 

@@ -7,6 +7,8 @@ export function InteractiveEffects() {
 
   useEffect(() => {
     const spotlight = spotlightRef.current;
+    if (!spotlight) return;
+
     const supportsMouseHover = window.matchMedia(
       "(hover: hover) and (pointer: fine)"
     );
@@ -14,20 +16,18 @@ export function InteractiveEffects() {
       "(prefers-reduced-motion: reduce)"
     );
 
-    if (
-      !spotlight ||
-      !supportsMouseHover.matches ||
-      motionPreference.matches
-    ) {
-      return;
-    }
-
     let frameId = 0;
     let pointerX = 0;
     let pointerY = 0;
 
     const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || motionPreference.matches) return;
+      if (
+        event.pointerType !== "mouse" ||
+        !supportsMouseHover.matches ||
+        motionPreference.matches
+      ) {
+        return;
+      }
 
       pointerX = event.clientX;
       pointerY = event.clientY;
@@ -43,29 +43,36 @@ export function InteractiveEffects() {
     const hideSpotlight = () => {
       spotlight.style.opacity = "0";
     };
-    const handleMotionPreferenceChange = () => {
-      if (motionPreference.matches) {
-        hideSpotlight();
-        if (frameId) {
-          window.cancelAnimationFrame(frameId);
-          frameId = 0;
-        }
+
+    const updatePointerTracking = () => {
+      if (supportsMouseHover.matches && !motionPreference.matches) {
+        window.addEventListener("pointermove", handlePointerMove, {
+          passive: true,
+        });
+        return;
+      }
+
+      window.removeEventListener("pointermove", handlePointerMove);
+      hideSpotlight();
+      spotlight.style.removeProperty("transform");
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+        frameId = 0;
       }
     };
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("blur", hideSpotlight);
     document.addEventListener("pointerleave", hideSpotlight);
-    motionPreference.addEventListener("change", handleMotionPreferenceChange);
+    supportsMouseHover.addEventListener("change", updatePointerTracking);
+    motionPreference.addEventListener("change", updatePointerTracking);
+    updatePointerTracking();
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("blur", hideSpotlight);
       document.removeEventListener("pointerleave", hideSpotlight);
-      motionPreference.removeEventListener(
-        "change",
-        handleMotionPreferenceChange
-      );
+      supportsMouseHover.removeEventListener("change", updatePointerTracking);
+      motionPreference.removeEventListener("change", updatePointerTracking);
       if (frameId) window.cancelAnimationFrame(frameId);
     };
   }, []);

@@ -97,6 +97,8 @@ const milestones: JourneyMilestone[] = [
 
 export function LearningJourneySection() {
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [isInView, setIsInView] = useState(false);
+  const journeyRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   useEffect(() => {
@@ -108,12 +110,17 @@ export function LearningJourneySection() {
       typeof IntersectionObserver === "undefined"
     ) {
       setActiveIndex(milestones.length - 1);
+      setIsInView(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          if (entry.target === journeyRef.current) {
+            setIsInView(entry.isIntersecting);
+            return;
+          }
           if (!entry.isIntersecting) return;
           const index = Number(
             (entry.target as HTMLLIElement).dataset.milestoneIndex
@@ -130,6 +137,7 @@ export function LearningJourneySection() {
       }
     );
 
+    if (journeyRef.current) observer.observe(journeyRef.current);
     itemRefs.current.forEach((item) => {
       if (item) observer.observe(item);
     });
@@ -172,7 +180,9 @@ export function LearningJourneySection() {
         />
 
         <div
+          ref={journeyRef}
           className="learning-journey relative mx-auto max-w-3xl"
+          data-in-view={isInView}
           style={{ "--journey-progress": `${progress}%` } as CSSProperties}
         >
           <span className="journey-track" aria-hidden="true">
@@ -188,6 +198,7 @@ export function LearningJourneySection() {
                   }}
                   data-milestone-index={index}
                   data-active={index <= activeIndex ? "true" : undefined}
+                  data-current={index === activeIndex ? "true" : undefined}
                   className="journey-item relative pl-10 sm:pl-12"
                 >
                   <span className="journey-marker" aria-hidden="true">

@@ -70,6 +70,8 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
   return (
     <div
       ref={ref}
+      data-reveal-ready={isReady}
+      data-reveal-visible={isVisible}
       style={
         isReady && !isVisible ? { transitionDelay: `${delayMs}ms` } : undefined
       }

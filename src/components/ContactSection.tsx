@@ -57,7 +57,7 @@ export function ContactSection() {
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left column: Social links & quick email copy */}
-          <Reveal className="space-y-4 lg:col-span-5">
+          <Reveal className="min-w-0 space-y-4 lg:col-span-5">
             <Card accent="primary" className="p-6">
               <h3 className="text-base font-semibold text-ink">
                 Direct Channels
@@ -91,11 +91,11 @@ export function ContactSection() {
                         <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-canvas text-ink group-hover:border-ink/40">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-sm font-medium text-ink">
                             {social.label}
                           </p>
-                          <p className="font-mono text-xs text-muted">
+                          <p className="break-all font-mono text-xs text-muted sm:break-normal">
                             {social.handle}
                           </p>
                         </div>
@@ -117,7 +117,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ink bg-transparent px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-ink/10"
+                    className="fluid-button inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ink bg-transparent px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-ink/10"
                   >
                     {copied ? (
                       <>
@@ -137,7 +137,7 @@ export function ContactSection() {
           </Reveal>
 
           {/* Right column: Mailto message composer */}
-          <Reveal delayMs={100} className="lg:col-span-7">
+          <Reveal delayMs={100} className="min-w-0 lg:col-span-7">
             <Card accent="secondary" className="p-6 sm:p-7">
               <h3 className="text-base font-semibold text-ink">
                 Send a Message

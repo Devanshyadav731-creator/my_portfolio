@@ -18,14 +18,37 @@ export function Magnetic({ children, className = "" }: MagneticProps) {
   const boundsRef = useRef<DOMRect | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const frameRef = useRef(0);
+  const tapFeedbackTimeoutRef = useRef<number | null>(null);
   const [isActive, setIsActive] = useState(false);
+  const [isTapActive, setIsTapActive] = useState(false);
 
   useEffect(
     () => () => {
       if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
+      if (tapFeedbackTimeoutRef.current) {
+        window.clearTimeout(tapFeedbackTimeoutRef.current);
+      }
     },
     []
   );
+
+  const handlePointerDown = (event: PointerEvent<HTMLSpanElement>) => {
+    if (
+      event.pointerType !== "touch" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    if (tapFeedbackTimeoutRef.current) {
+      window.clearTimeout(tapFeedbackTimeoutRef.current);
+    }
+    setIsTapActive(true);
+    tapFeedbackTimeoutRef.current = window.setTimeout(() => {
+      tapFeedbackTimeoutRef.current = null;
+      setIsTapActive(false);
+    }, 180);
+  };
 
   const handlePointerEnter = (event: PointerEvent<HTMLSpanElement>) => {
     if (
@@ -78,6 +101,8 @@ export function Magnetic({ children, className = "" }: MagneticProps) {
       ref={wrapperRef}
       className={`magnetic-cta inline-flex ${className}`}
       data-magnetic-active={isActive ? "true" : undefined}
+      data-touch-active={isTapActive ? "true" : undefined}
+      onPointerDown={handlePointerDown}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPosition}
