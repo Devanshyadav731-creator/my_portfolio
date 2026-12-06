@@ -169,12 +169,12 @@ export function HeroSection() {
 
               {/* Circular photo container */}
               <div className="animate-float relative h-52 w-52 rounded-full bg-gradient-to-tr from-accentBlue/50 via-ink/30 to-accentPurple/50 p-[2px] shadow-glow-strong sm:h-64 sm:w-64 lg:h-72 lg:w-72">
-                <div className="h-full w-full overflow-hidden rounded-full border border-line bg-card">
+                <div className="group/avatar h-full w-full overflow-hidden rounded-full border border-white/30 bg-black shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-[border-color,box-shadow] duration-300 hover:border-white/55 hover:shadow-[0_0_26px_rgba(226,232,240,0.2)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={profile.avatarUrl}
                     alt={profile.avatarAlt}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/avatar:scale-[1.04]"
                   />
                 </div>
               </div>

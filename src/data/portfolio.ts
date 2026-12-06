@@ -99,8 +99,7 @@ export interface AboutHighlight {
  * ============================================================================
  * CENTRALIZED PORTFOLIO CONTENT
  * Update any text, links, projects, skills, or achievements in this file.
- * To add your real photo: place it in `public/images/` (e.g. `profile.jpg`)
- * and update `profile.avatarUrl` below to `"/images/profile.jpg"`.
+ * Profile artwork is stored in `public/images/` and referenced by `profile.avatarUrl`.
  * ============================================================================
  */
 export const portfolioData = {
@@ -133,9 +132,9 @@ export const portfolioData = {
     heroHeadline: "Aspiring AI/ML Engineer & Software Developer.",
     heroIntro:
       "I am a B.Tech Computer Science student specializing in Artificial Intelligence and Machine Learning at Bansal Institute of Science and Technology, Bhopal—passionate about AI, Machine Learning, Python programming, and building practical software.",
-    avatarUrl: "/images/profile-placeholder.svg",
-    avatarAlt: "Devansh Yadav profile photo placeholder",
-    isAvatarPlaceholder: true,
+    avatarUrl: "/images/orbital-dy-logo.png",
+    avatarAlt: "Orbital DY logo — Devansh Yadav",
+    isAvatarPlaceholder: false,
   },
 
   socials: [
